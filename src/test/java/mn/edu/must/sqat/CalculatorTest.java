@@ -1,7 +1,6 @@
 package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -36,4 +35,16 @@ class CalculatorTest {
     // TODO (PR #1): multiply, divide-ын тестүүд нэмэх
     //   - divide(10, 2) == 5
     //   - divide(x, 0) -> IllegalArgumentException (assertThrows)
+        /** Хоёр тооны үржвэр. */
+    public int multiply(int a, int b) {
+        return a * b;
+    }
+
+    /** Хоёр тооны ноогдвор (бүхэл хуваалт). b == 0 үед IllegalArgumentException шиднэ. */
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        return a / b;
+    }
 }
