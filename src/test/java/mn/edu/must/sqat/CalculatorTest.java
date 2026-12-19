@@ -2,6 +2,7 @@ package mn.edu.must.sqat;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
@@ -52,6 +53,12 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("multiply: хоёулаа сөрөг")
+    void multiplyBothNegative() {
+        assertEquals(6, calc.multiply(-2, -3));
+    }
+
+    @Test
     @DisplayName("divide: энгийн тохиолдол")
     void divideBasic() {
         assertEquals(5, calc.divide(10, 2));
@@ -70,8 +77,15 @@ class CalculatorTest {
     }
 
     @Test
+    @DisplayName("divide: хуваагдагч 0")
+    void divideZeroNumerator() {
+        assertEquals(0, calc.divide(0, 5));
+    }
+
+    @Test
     @DisplayName("divide: 0-д хуваахад алдаа шидэх")
     void divideByZeroThrows() {
-        assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
+        IllegalArgumentException ex = assertThrows(IllegalArgumentException.class, () -> calc.divide(1, 0));
+        assertEquals("0-д хуваах боломжгүй", ex.getMessage());
     }
 }
