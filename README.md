@@ -25,4 +25,3 @@ mvn verify
 
 PR бүрийг `review-checklist.md`-ээр шалгана.
 test
-test
