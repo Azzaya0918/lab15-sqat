@@ -17,9 +17,16 @@ public final class Calculator {
     public int subtract(int a, int b) {
         return a - b;
     }
+        /** Хоёр тооны үржвэр. */
+    public int multiply(int a, int b) {
+        return a * b;
+    }
 
-    // TODO (PR #1): multiply(int a, int b) нэмэх
-
-    // TODO (PR #1): divide(int a, int b) нэмэх
-    //   - b == 0 үед IllegalArgumentException("0-д хуваах боломжгүй") шидэх
+    /** Хоёр тооны ноогдвор (бүхэл хуваалт). b == 0 үед IllegalArgumentException шиднэ. */
+    public int divide(int a, int b) {
+        if (b == 0) {
+            throw new IllegalArgumentException("0-д хуваах боломжгүй");
+        }
+        return a / b;
+    }
 }
